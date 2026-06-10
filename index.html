@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOUNSTROPEDIA</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Trebuchet MS', sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg,#ffef96,#ffd166,#ff9f1c);
+    min-height:100vh;
+    color:#333;
+}
+
+header{
+    background:#ff4d6d;
+    color:white;
+    padding:20px;
+    text-align:center;
+    border-bottom:6px solid #ff006e;
+    box-shadow:0 4px 10px rgba(0,0,0,.2);
+}
+
+.logo{
+    font-size:3rem;
+}
+
+header h1{
+    font-size:2.5rem;
+    margin-top:10px;
+    text-shadow:2px 2px 0 #00000020;
+}
+
+nav{
+    background:#00b4d8;
+    padding:15px;
+}
+
+nav ul{
+    display:flex;
+    justify-content:center;
+    gap:25px;
+    list-style:none;
+    flex-wrap:wrap;
+}
+
+nav a{
+    text-decoration:none;
+    color:white;
+    font-weight:bold;
+    background:#0077b6;
+    padding:10px 18px;
+    border-radius:30px;
+    transition:.3s;
+}
+
+nav a:hover{
+    background:#023e8a;
+    transform:scale(1.05);
+}
+
+main{
+    max-width:1200px;
+    margin:auto;
+    padding:40px 20px;
+}
+
+.intro{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.intro h2{
+    font-size:2rem;
+    margin-bottom:10px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:white;
+    border-radius:25px;
+    padding:25px;
+    text-align:center;
+    border:5px solid #333;
+    box-shadow:8px 8px 0 #00000020;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px) rotate(-1deg);
+}
+
+.monster{
+    font-size:5rem;
+    margin-bottom:15px;
+}
+
+.card h3{
+    color:#ff006e;
+    margin-bottom:10px;
+}
+
+.card p{
+    margin-bottom:18px;
+    line-height:1.5;
+}
+
+.btn{
+    display:inline-block;
+    background:#06d6a0;
+    color:#fff;
+    text-decoration:none;
+    padding:10px 18px;
+    border-radius:20px;
+    font-weight:bold;
+    border:3px solid #008f6b;
+    transition:.3s;
+}
+
+.btn:hover{
+    background:#00a878;
+}
+
+footer{
+    margin-top:40px;
+    background:#8338ec;
+    color:white;
+    text-align:center;
+    padding:20px;
+    font-weight:bold;
+    border-top:6px solid #5a189a;
+}
+
+@media (max-width:600px){
+    header h1{
+        font-size:2rem;
+    }
+
+    .monster{
+        font-size:4rem;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">👾</div>
+    <h1>MOUNSTROPEDIA</h1>
+</header>
+
+<nav>
+    <ul>
+        <li><a href="#">Monstruos</a></li>
+        <li><a href="#">Hábitats</a></li>
+        <li><a href="#">Curiosidades</a></li>
+    </ul>
+</nav>
+
+<main>
+
+    <section class="intro">
+        <h2>📚 Bienvenido a la Mounstropedia</h2>
+        <p>Descubre criaturas sorprendentes, divertidas y misteriosas de un mundo lleno de imaginación.</p>
+    </section>
+
+    <section class="cards">
+
+        <article class="card">
+            <div class="monster">👹</div>
+            <h3>Gruñón Rojo</h3>
+            <p>Un monstruo de montaña con una gran voz. Aunque parece feroz, le encanta cantar bajo la lluvia.</p>
+            <a href="#" class="btn">Ver más</a>
+        </article>
+
+        <article class="card">
+            <div class="monster">👻</div>
+            <h3>Fantasmín</h3>
+            <p>Una criatura amigable que vive en castillos antiguos y juega a las escondidas por las noches.</p>
+            <a href="#" class="btn">Ver más</a>
+        </article>
+
+        <article class="card">
+            <div class="monster">🐲</div>
+            <h3>Dragoluz</h3>
+            <p>Pequeño dragón capaz de iluminar cuevas oscuras gracias al brillo mágico de sus escamas.</p>
+            <a href="#" class="btn">Ver más</a>
+        </article>
+
+        <article class="card">
+            <div class="monster">🦖</div>
+            <h3>Rugisaurio</h3>
+            <p>Gigante y simpático. Su rugido se escucha a kilómetros, pero solo cuando está emocionado.</p>
+            <a href="#" class="btn">Ver más</a>
+        </article>
+
+        <article class="card">
+            <div class="monster">🧌</div>
+            <h3>Trolín Verde</h3>
+            <p>Habita cerca de puentes mágicos y colecciona piedras brillantes de todos los colores.</p>
+            <a href="#" class="btn">Ver más</a>
+        </article>
+
+        <article class="card">
+            <div class="monster">🦄</div>
+            <h3>UniMonstruo</h3>
+            <p>Una criatura rara que mezcla magia, colores y mucha imaginación en cada aventura.</p>
+            <a href="#" class="btn">Ver más</a>
+        </article>
+
+    </section>
+
+</main>
+
+<footer>
+    Velia Otero — 2º ESO
+</footer>
+
+</body>
+</html>
