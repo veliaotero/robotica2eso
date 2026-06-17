@@ -41,6 +41,9 @@ header h1{
 nav{
     background:#00b4d8;
     padding:15px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
 nav ul{
@@ -72,6 +75,36 @@ main{
     padding:40px 20px;
 }
 
+.section-content {
+    display: block;
+}
+
+.page-section {
+    display: none;
+    animation: fadeIn 0.5s ease-in-out forwards;
+}
+
+.page-section:target {
+    display: block;
+}
+
+#inicio {
+    display: block;
+}
+
+body:has(:target) #inicio {
+    display: none;
+}
+
+:target {
+    display: block !important;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
 .intro{
     text-align:center;
     margin-bottom:35px;
@@ -80,11 +113,12 @@ main{
 .intro h2{
     font-size:2rem;
     margin-bottom:10px;
+    color: #ff006e;
 }
 
 .cards{
     display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
     gap:25px;
 }
 
@@ -96,25 +130,61 @@ main{
     border:5px solid #333;
     box-shadow:8px 8px 0 #00000020;
     transition:.3s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
 .card:hover{
     transform:translateY(-8px) rotate(-1deg);
 }
 
-.monster{
-    font-size:5rem;
-    margin-bottom:15px;
+.monster-img-container {
+    width: 100%;
+    height: 180px;
+    margin-bottom: 15px;
+    border-radius: 15px;
+    overflow: hidden;
+    border: 3px solid #333;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.monster-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.monster-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(255,255,255,0.9);
+    padding: 5px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #333;
 }
 
 .card h3{
     color:#ff006e;
     margin-bottom:10px;
+    font-size: 1.5rem;
 }
 
 .card p{
     margin-bottom:18px;
     line-height:1.5;
+    flex-grow: 1;
 }
 
 .btn{
@@ -133,6 +203,72 @@ main{
     background:#00a878;
 }
 
+.detail-container {
+    background: white;
+    border-radius: 30px;
+    padding: 40px;
+    border: 6px solid #333;
+    box-shadow: 10px 10px 0 #00000020;
+    margin-top: 20px;
+}
+
+.detail-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border-bottom: 4px dashed #00b4d8;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.detail-title {
+    font-size: 2.5rem;
+    color: #8338ec;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.info-box {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 20px;
+    border: 3px solid #333;
+}
+
+.info-box h4 {
+    color: #ff4d6d;
+    margin-bottom: 10px;
+    font-size: 1.3rem;
+}
+
+.info-box ul {
+    list-style-position: inside;
+    line-height: 1.6;
+}
+
+.back-btn {
+    display: inline-block;
+    margin-top: 30px;
+    background: #ff4d6d;
+    color: white;
+    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 30px;
+    font-weight: bold;
+    border: 3px solid #ff006e;
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    background: #ff006e;
+}
+
 footer{
     margin-top:40px;
     background:#8338ec;
@@ -143,13 +279,13 @@ footer{
     border-top:6px solid #5a189a;
 }
 
-@media (max-width:600px){
+@media (max-width:768px){
     header h1{
         font-size:2rem;
     }
-
-    .monster{
-        font-size:4rem;
+    .detail-header {
+        text-align: center;
+        justify-content: center;
     }
 }
 </style>
@@ -163,63 +299,272 @@ footer{
 
 <nav>
     <ul>
-        <li><a href="#">Monstruos</a></li>
-        <li><a href="#">Hábitats</a></li>
-        <li><a href="#">Curiosidades</a></li>
+        <li><a href="#inicio">Monstruos</a></li>
+        <li><a href="#habitats">Hábitats</a></li>
+        <li><a href="#curiosidades">Curiosidades</a></li>
     </ul>
 </nav>
 
 <main>
 
-    <section class="intro">
-        <h2>📚 Bienvenido a la Mounstropedia</h2>
-        <p>Descubre criaturas sorprendentes, divertidas y misteriosas de un mundo lleno de imaginación.</p>
+    <!-- SECCIÓN PRINCIPAL: MONSTRUOS (INICIO) -->
+    <section id="inicio" class="page-section">
+        <div class="intro">
+            <h2>📚 Bienvenido a la Mounstropedia</h2>
+            <p>Descubre criaturas sorprendentes, divertidas y misteriosas de un mundo lleno de imaginación.</p>
+        </div>
+
+        <div class="cards">
+            <article class="card">
+                <div class="monster-img-container">
+                    <img src="mountro rojo.jpeg" alt="Gruñón Rojo" class="monster-img">
+                    <div class="monster-badge">👹</div>
+                </div>
+                <h3>Gruñón Rojo</h3>
+                <p>Un monstruo de montaña con una gran voz. Aunque parece feroz, le encanta cantar bajo la lluvia.</p>
+                <a href="#gruñon-info" class="btn">Ver más</a>
+            </article>
+
+            <article class="card">
+                <div class="monster-img-container">
+                    <img src="mounstro moradoç.jpg" alt="Fantasmín" class="monster-img">
+                    <div class="monster-badge">👻</div>
+                </div>
+                <h3>Fantasmín</h3>
+                <p>Una criatura amigable que vive en castillos antiguos y juega a las escondidas por las noches.</p>
+                <a href="#fantasmin-info" class="btn">Ver más</a>
+            </article>
+
+            <article class="card">
+                <div class="monster-img-container">
+                    <img src="mountro.jpg" alt="Dragoluz" class="monster-img">
+                    <div class="monster-badge">🐲</div>
+                </div>
+                <h3>Dragoluz</h3>
+                <p>Pequeño dragón capaz de iluminar cuevas oscuras gracias al brillo mágico de sus escamas.</p>
+                <a href="#dragoluz-info" class="btn">Ver más</a>
+            </article>
+
+            <article class="card">
+                <div class="monster-img-container">
+                    <img src="images.jpeg" alt="Rugisaurio" class="monster-img">
+                    <div class="monster-badge">🦖</div>
+                </div>
+                <h3>Rugisaurio</h3>
+                <p>Gigante y simpático. Su rugido se escucha a kilómetros, pero solo cuando está emocionado.</p>
+                <a href="#rugisaurio-info" class="btn">Ver más</a>
+            </article>
+
+            <article class="card">
+                <div class="monster-img-container">
+                    <img src="mounnstro verde.webp" alt="Trolín Verde" class="monster-img">
+                    <div class="monster-badge">🧌</div>
+                </div>
+                <h3>Trolín Verde</h3>
+                <p>Habita cerca de puentes mágicos y colecciona piedras brillantes de todos los colores.</p>
+                <a href="#trolin-info" class="btn">Ver más</a>
+            </article>
+
+            <article class="card">
+                <div class="monster-img-container">
+                    <img src="images.jpeg" alt="UniMonstruo" class="monster-img">
+                    <div class="monster-badge">🦄</div>
+                </div>
+                <h3>UniMonstruo</h3>
+                <p>Una criatura rara que mezcla magia, colores y mucha imaginación en cada aventura.</p>
+                <a href="#unimonstruo-info" class="btn">Ver más</a>
+            </article>
+        </div>
     </section>
 
-    <section class="cards">
+    <!-- ENLACE DE NAVEGACIÓN 1: HÁBITATS -->
+    <section id="habitats" class="page-section">
+        <div class="detail-container">
+            <div class="detail-header">
+                <div style="font-size: 3rem;">🏞️</div>
+                <h2 class="detail-title">Hábitats de Ensueño</h2>
+            </div>
+            <p>Los monstruos de la Mounstropedia no viven en cualquier lugar. Cada uno ha elegido o creado un entorno perfecto adaptado a sus divertidas necesidades:</p>
+            
+            <div class="info-grid">
+                <div class="info-box">
+                    <h4>Las Cumbres del Tarareo</h4>
+                    <p>Donde habita el <strong>Gruñón Rojo</strong>. Son montañas nubladas con nubes que no lanzan rayos, sino notas musicales y gotas perfectas para hacer eco.</p>
+                </div>
+                <div class="info-box">
+                    <h4>El Torreón del Escondite</h4>
+                    <p>Hogar de <strong>Fantasmín</strong>. Un antiguo castillo flotante con pasadizos secretos que cambian de lugar cada vez que alguien parpadea.</p>
+                </div>
+                <div class="info-box">
+                    <h4>Las Cuevas Centelleantes</h4>
+                    <p>El ecosistema del <strong>Dragoluz</strong>. Laberintos subterráneos de cristal que multiplican por mil el destello mágico de sus escamas.</p>
+                </div>
+            </div>
+            <a href="#inicio" class="back-btn">⬅️ Volver al Inicio</a>
+        </div>
+    </section>
 
-        <article class="card">
-            <div class="monster">👹</div>
-            <h3>Gruñón Rojo</h3>
-            <p>Un monstruo de montaña con una gran voz. Aunque parece feroz, le encanta cantar bajo la lluvia.</p>
-            <a href="#" class="btn">Ver más</a>
-        </article>
+    <!-- ENLACE DE NAVEGACIÓN 2: CURIOSIDADES -->
+    <section id="curiosidades" class="page-section">
+        <div class="detail-container">
+            <div class="detail-header">
+                <div style="font-size: 3rem;">💡</div>
+                <h2 class="detail-title">Curiosidades Monstruosas</h2>
+            </div>
+            <p>¿Pensabas que lo sabías todo sobre ellos? Aquí tienes algunos datos secretos que los científicos de monstruos han descubierto recientemente:</p>
+            
+            <div class="info-grid">
+                <div class="info-box">
+                    <h4>¿Sabías qué?</h4>
+                    <ul>
+                        <li>El rugido del <strong>Rugisaurio</strong> puede escucharse a 5 kilómetros, pero si le das una galleta de avena, solo emite un tierno ronroneo de gatito.</li>
+                        <li><strong>Trolín Verde</strong> organiza sus piedras brillantes por orden alfabético según el color que él mismo se inventa cada mañana.</li>
+                        <li>El cuerno de <strong>UniMonstruo</strong> brilla con más intensidad cuando está a punto de tener una idea genial para una travesura.</li>
+                    </ul>
+                </div>
+            </div>
+            <a href="#inicio" class="back-btn">⬅️ Volver al Inicio</a>
+        </div>
+    </section>
 
-        <article class="card">
-            <div class="monster">👻</div>
-            <h3>Fantasmín</h3>
-            <p>Una criatura amigable que vive en castillos antiguos y juega a las escondidas por las noches.</p>
-            <a href="#" class="btn">Ver más</a>
-        </article>
+    <!-- INFORMACIÓN DETALLADA DE CADA TARJETA -->
+    
+    <section id="gruñon-info" class="page-section">
+        <div class="detail-container">
+            <div class="detail-header">
+                <div style="font-size: 3rem;">👹</div>
+                <h2 class="detail-title">Expediente: Gruñón Rojo</h2>
+            </div>
+            <div class="info-grid">
+                <div class="info-box">
+                    <h4>Biografía Secreta</h4>
+                    <p>A pesar de su nombre y sus imponentes cuernos, el Gruñón Rojo sufre de timidez extrema. Su aspecto fiero es solo una herencia familiar, pero su verdadera pasión es la ópera y los baños de lodo tibio.</p>
+                </div>
+                <div class="info-box">
+                    <h4>Habilidades Especiales</h4>
+                    <ul>
+                        <li><strong>Canto Pluvial:</strong> Su voz disipa las tormentas eléctricas y las convierte en lluvias suaves de verano.</li>
+                        <li><strong>Súper Abrazo:</strong> Sus brazos peludos pueden calentar a tres personas a la vez durante el invierno alpino.</li>
+                    </ul>
+                </div>
+            </div>
+            <a href="#inicio" class="back-btn">⬅️ Volver a la Lista</a>
+        </div>
+    </section>
 
-        <article class="card">
-            <div class="monster">🐲</div>
-            <h3>Dragoluz</h3>
-            <p>Pequeño dragón capaz de iluminar cuevas oscuras gracias al brillo mágico de sus escamas.</p>
-            <a href="#" class="btn">Ver más</a>
-        </article>
+    <section id="fantasmin-info" class="page-section">
+        <div class="detail-container">
+            <div class="detail-header">
+                <div style="font-size: 3rem;">👻</div>
+                <h2 class="detail-title">Expediente: Fantasmín</h2>
+            </div>
+            <div class="info-grid">
+                <div class="info-box">
+                    <h4>Biografía Secreta</h4>
+                    <p>Fantasmín no asusta a nadie porque está hecho de algodón de azúcar flotante. Le encanta colarse en las cocinas de los castillos para dejar notas de agradecimiento a los chefs que preparan postres.</p>
+                </div>
+                <div class="info-box">
+                    <h4>Datos Curiosos</h4>
+                    <ul>
+                        <li>Su juego de escondite más largo duró tres semanas; se había escondido detrás de una cortina transparente.</li>
+                        <li>Cambia de color según su estado de ánimo: rosa cuando está feliz, azul cuando tiene sueño.</li>
+                    </ul>
+                </div>
+            </div>
+            <a href="#inicio" class="back-btn">⬅️ Volver a la Lista</a>
+        </div>
+    </section>
 
-        <article class="card">
-            <div class="monster">🦖</div>
-            <h3>Rugisaurio</h3>
-            <p>Gigante y simpático. Su rugido se escucha a kilómetros, pero solo cuando está emocionado.</p>
-            <a href="#" class="btn">Ver más</a>
-        </article>
+    <section id="dragoluz-info" class="page-section">
+        <div class="detail-container">
+            <div class="detail-header">
+                <div style="font-size: 3rem;">🐲</div>
+                <h2 class="detail-title">Expediente: Dragoluz</h2>
+            </div>
+            <div class="info-grid">
+                <div class="info-box">
+                    <h4>Biografía Secreta</h4>
+                    <p>A diferencia de los dragones grandes que escupen fuego destructor, Dragoluz solo expulsa pequeñas chispas de confeti brillante y luces de neón inofensivas. Es el alma de todas las fiestas nocturnas del bosque.</p>
+                </div>
+                <div class="info-box">
+                    <h4>Poderes Lumínicos</h4>
+                    <ul>
+                        <li><strong>Modo Linterna:</strong> Sus ojos pueden alumbrar hasta a 50 metros bajo el agua más oscura.</li>
+                        <li><strong>Fuego de Bengalas:</strong> Sus estornudos crean pequeños fuegos artificiales que no queman.</li>
+                    </ul>
+                </div>
+            </div>
+            <a href="#inicio" class="back-btn">⬅️ Volver a la Lista</a>
+        </div>
+    </section>
 
-        <article class="card">
-            <div class="monster">🧌</div>
-            <h3>Trolín Verde</h3>
-            <p>Habita cerca de puentes mágicos y colecciona piedras brillantes de todos los colores.</p>
-            <a href="#" class="btn">Ver más</a>
-        </article>
+    <section id="rugisaurio-info" class="page-section">
+        <div class="detail-container">
+            <div class="detail-header">
+                <div style="font-size: 3rem;">🦖</div>
+                <h2 class="detail-title">Expediente: Rugisaurio</h2>
+            </div>
+            <div class="info-grid">
+                <div class="info-box">
+                    <h4>Biografía Secreta</h4>
+                    <p>Rugisaurio es el monstruo más grande en tamaño, pero el más pequeño en valentía. Le teme a los ratones y a la oscuridad, por lo que siempre duerme cerca de Dragoluz para sentirse protegido.</p>
+                </div>
+                <div class="info-box">
+                    <h4>Dieta y Pasatiempos</h4>
+                    <ul>
+                        <li><strong>Alimentación:</strong> Su comida favorita son las manzanas caramelizadas y los batidos de fresa gigantes.</li>
+                        <li><strong>Hobby:</strong> Tejer bufandas enormes para sus amigos de la montaña usando lana mágica.</li>
+                    </ul>
+                </div>
+            </div>
+            <a href="#inicio" class="back-btn">⬅️ Volver a la Lista</a>
+        </div>
+    </section>
 
-        <article class="card">
-            <div class="monster">🦄</div>
-            <h3>UniMonstruo</h3>
-            <p>Una criatura rara que mezcla magia, colores y mucha imaginación en cada aventura.</p>
-            <a href="#" class="btn">Ver más</a>
-        </article>
+    <section id="trolin-info" class="page-section">
+        <div class="detail-container">
+            <div class="detail-header">
+                <div style="font-size: 3rem;">🧌</div>
+                <h2 class="detail-title">Expediente: Trolín Verde</h2>
+            </div>
+            <div class="info-grid">
+                <div class="info-box">
+                    <h4>Biografía Secreta</h4>
+                    <p>Trolín no cobra peajes bajo su puente; al contrario, regala adivinanzas a los viajeros. Si aciertas, te obsequia una de sus valiosas piedras brillantes. Si fallas, te hace un divertido peinado loco.</p>
+                </div>
+                <div class="info-box">
+                    <h4>Colección Suprema</h4>
+                    <ul>
+                        <li>Tiene una colección de más de 10.000 piedras que brillan en la oscuridad.</li>
+                        <li>Su piedra favorita se llama "Piedra de la Risa", porque emite una pequeña carcajada cuando la acaricias.</li>
+                    </ul>
+                </div>
+            </div>
+            <a href="#inicio" class="back-btn">⬅️ Volver a la Lista</a>
+        </div>
+    </section>
 
+    <section id="unimonstruo-info" class="page-section">
+        <div class="detail-container">
+            <div class="detail-header">
+                <div style="font-size: 3rem;">🦄</div>
+                <h2 class="detail-title">Expediente: UniMonstruo</h2>
+            </div>
+            <div class="info-grid">
+                <div class="info-box">
+                    <h4>Biografía Secreta</h4>
+                    <p>Nacido de un arcoíris que cayó en un campo de tréboles de cuatro hojas, UniMonstruo viaja entre dimensiones para rescatar juguetes perdidos y devolvérselos a los niños por la noche.</p>
+                </div>
+                <div class="info-box">
+                    <h4>Magia y Habilidades</h4>
+                    <ul>
+                        <li><strong>Paso Estelar:</strong> Al correr deprisa deja una estela de purpurina biodegradable que hace crecer flores instantáneamente.</li>
+                        <li><strong>Traductor Universal:</strong> Puede hablar e interpretar el idioma de cualquier animal o planta del planeta.</li>
+                    </ul>
+                </div>
+            </div>
+            <a href="#inicio" class="back-btn">⬅️ Volver a la Lista</a>
+        </div>
     </section>
 
 </main>
